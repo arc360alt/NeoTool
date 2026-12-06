@@ -90,9 +90,9 @@ export async function convertImage(
 		return new Blob([buffer], { type: format.mime });
 	}
 	if (settings.format === "avif") {
-		const { encode } = await import("@jsquash/avif");
+		const { encodeAvif } = await import("./avif");
 		// jSquash's AVIF quality is 0–100 like the others; speed 6 keeps it usable.
-		const buffer = await encode(pixels, { quality, speed: 6 });
+		const buffer = await encodeAvif(pixels, { quality, speed: 6 });
 		return new Blob([buffer], { type: format.mime });
 	}
 	throw new Error(`This browser can't encode ${format.label}`);

@@ -25,6 +25,7 @@ There is no backend. Every tool runs in the browser; files never leave the devic
 
 - Anything that touches media devices, workers, canvas, WebCodecs or WASM renders on the client only.
 - Load heavy libraries with dynamic `import()` inside the tool that needs them (mediabunny, ffmpeg.wasm, jSquash, heic2any, gifenc, opentype.js). Opening one tool must never download another tool's dependencies.
+- Never import `@jsquash/avif` from its package root: its multi-threaded worker imports itself and makes Turbopack builds hang. Use `lib/convert/avif.ts` (single-threaded).
 - Video/audio go through mediabunny first (`lib/convert/media.ts`); ffmpeg.wasm (`lib/convert/ffmpeg.ts`) is only a fallback when WebCodecs can't decode the input. Presets and the settings → encoder mapping live in `lib/convert/options.ts`.
 - Font outlines are TrueType-style quadratic contours (`lib/font/model.ts`). OTF comes from opentype.js; TTF, the `kern` table and WOFF are written in `lib/font/export.ts` and `lib/font/sfnt.ts`. Keep the round-trip tests passing.
 - Keyboard shortcuts must ignore inputs and open overlays (`lib/overlay-store.ts`).

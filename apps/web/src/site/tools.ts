@@ -1,13 +1,14 @@
 import {
 	ColorsIcon,
 	FileExportIcon,
+	FileVideoIcon,
 	RecordIcon,
 	TextFontIcon,
 } from "@hugeicons/core-free-icons";
 
 type Icon = typeof RecordIcon;
 
-export type ToolId = "record" | "palette" | "convert" | "font";
+export type ToolId = "record" | "palette" | "convert" | "h264" | "font";
 
 export type ToolInfo = {
 	id: ToolId;
@@ -49,6 +50,16 @@ export const TOOLS: ToolInfo[] = [
 		description:
 			"Convert and compress video, audio and images in a batch queue. MP4, WebM, GIF, MP3, WAV, Ogg, PNG, JPEG, WebP and AVIF.",
 		highlights: ["Compress for Discord", "Resize, trim & strip EXIF", "Batch ZIP download"],
+	},
+	{
+		id: "h264",
+		name: "H.264",
+		href: "/h264",
+		icon: FileVideoIcon,
+		tagline: "HEVC to H.264 for NeoCut",
+		description:
+			"Convert H.265 (HEVC) phone clips and other video to H.264 MP4 so they open in NeoCut. Already-H.264 files are repackaged without re-encoding.",
+		highlights: ["iPhone & Android HEVC", "Editing-friendly key frames", "Batch ZIP download"],
 	},
 	{
 		id: "font",

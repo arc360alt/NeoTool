@@ -1,6 +1,6 @@
 /**
  * ffmpeg.wasm fallback, used only when WebCodecs can't decode a file (e.g.
- * ProRes MOV, AVI, WMV). ffmpeg runs in its own worker; the core (~30 MB)
+ * ProRes MOV, AVI, WMV, or HEVC in browsers without an HEVC decoder). ffmpeg runs in its own worker; the core (~30 MB)
  * is fetched from jsDelivr the first time it's needed. Files never leave
  * the device.
  */
@@ -33,17 +33,23 @@ function getFFmpeg(): Promise<FFmpeg> {
 	return instance;
 }
 
-export async function convertWithFFmpeg({
+/**
+ * Runs one ffmpeg command over `file`. `buildArgs` gets the virtual input and
+ * output names. Shared by the Converter and the H.264 tool.
+ */
+export async function runFFmpeg({
 	file,
-	settings,
-	info,
+	outExt,
+	mime,
+	buildArgs,
 	onProgress,
 	onStatus,
 	signal,
 }: {
 	file: File;
-	settings: ConvertSettings;
-	info: MediaInfo | null;
+	outExt: string;
+	mime: string;
+	buildArgs: (input: string, output: string) => string[];
 	onProgress: ProgressFn;
 	onStatus?: (status: string) => void;
 	signal: AbortSignal;
@@ -53,14 +59,10 @@ export async function convertWithFFmpeg({
 	signal.throwIfAborted();
 	onStatus?.("Converting with ffmpeg…");
 
-	const plan = planVideo({
-		settings,
-		source: info ?? { width: 0, height: 0, fps: 0, duration: Number.POSITIVE_INFINITY, hasAudio: true },
-	});
 	const ext = file.name.match(/\.[a-z0-9]+$/i)?.[0] ?? "";
 	const inName = `input${ext}`;
-	const outName = `output.${OUTPUT_FORMATS[settings.format].ext}`;
-	const args = ffmpegArgs({ input: inName, output: outName, settings, plan });
+	const outName = `output.${outExt}`;
+	const args = buildArgs(inName, outName);
 
 	const progress = ({ progress }: { progress: number }) => onProgress(Math.min(1, Math.max(0, progress)));
 	ffmpeg.on("progress", progress);
@@ -77,7 +79,7 @@ export async function convertWithFFmpeg({
 		if (code !== 0) throw new Error(`ffmpeg exited with code ${code}`);
 		const data = await ffmpeg.readFile(outName);
 		if (typeof data === "string") throw new Error("Unexpected ffmpeg output");
-		return new Blob([data as BlobPart], { type: OUTPUT_FORMATS[settings.format].mime });
+		return new Blob([data as BlobPart], { type: mime });
 	} finally {
 		signal.removeEventListener("abort", abort);
 		ffmpeg.off("progress", progress);
@@ -85,4 +87,35 @@ export async function convertWithFFmpeg({
 			await Promise.allSettled([ffmpeg.deleteFile(inName), ffmpeg.deleteFile(outName)]);
 		}
 	}
+}
+
+export async function convertWithFFmpeg({
+	file,
+	settings,
+	info,
+	onProgress,
+	onStatus,
+	signal,
+}: {
+	file: File;
+	settings: ConvertSettings;
+	info: MediaInfo | null;
+	onProgress: ProgressFn;
+	onStatus?: (status: string) => void;
+	signal: AbortSignal;
+}): Promise<Blob> {
+	const plan = planVideo({
+		settings,
+		source: info ?? { width: 0, height: 0, fps: 0, duration: Number.POSITIVE_INFINITY, hasAudio: true },
+	});
+	const format = OUTPUT_FORMATS[settings.format];
+	return runFFmpeg({
+		file,
+		outExt: format.ext,
+		mime: format.mime,
+		buildArgs: (input, output) => ffmpegArgs({ input, output, settings, plan }),
+		onProgress,
+		onStatus,
+		signal,
+	});
 }

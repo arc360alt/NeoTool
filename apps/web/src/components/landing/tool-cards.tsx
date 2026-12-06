@@ -2,12 +2,13 @@ import Link from "next/link";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { TOOLS, type ToolId } from "@/site/tools";
-import { ConvertDemo, FontDemo, PaletteDemo, RecordDemo } from "./demos";
+import { ConvertDemo, FontDemo, H264Demo, PaletteDemo, RecordDemo } from "./demos";
 
 const DEMOS: Record<ToolId, () => React.ReactElement> = {
 	record: RecordDemo,
 	palette: PaletteDemo,
 	convert: ConvertDemo,
+	h264: H264Demo,
 	font: FontDemo,
 };
 

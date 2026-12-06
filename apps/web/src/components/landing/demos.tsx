@@ -100,6 +100,38 @@ export function ConvertDemo() {
 	);
 }
 
+function ClipCard({ label, muted = false }: { label: string; muted?: boolean }) {
+	return (
+		<div className="bg-background flex h-20 w-24 flex-col overflow-hidden rounded-md border shadow-sm">
+			<div className="flex flex-1 gap-0.5 bg-black/80 p-1">
+				{[0, 1, 2].map((i) => (
+					<span key={i} className="flex-1 rounded-[2px] bg-white/15" />
+				))}
+			</div>
+			<span
+				className={`flex h-6 items-center justify-center text-[11px] font-bold tracking-wide ${muted ? "text-muted-foreground" : "bg-primary text-primary-foreground"}`}
+			>
+				{label}
+			</span>
+		</div>
+	);
+}
+
+export function H264Demo() {
+	return (
+		<div className="flex h-full w-full items-center justify-center gap-3 p-5">
+			<ClipCard label="HEVC" muted />
+			<div className="flex w-16 flex-col gap-2">
+				<div className="bg-accent h-1.5 overflow-hidden rounded-full">
+					<div className={`${styles.progress} bg-primary h-full w-full rounded-full`} />
+				</div>
+				<span className="text-muted-foreground text-center text-[10px]">for NeoCut</span>
+			</div>
+			<ClipCard label="H.264" />
+		</div>
+	);
+}
+
 export function FontDemo() {
 	return (
 		<div className="flex h-full w-full items-center justify-center p-4">

@@ -53,8 +53,8 @@ export default function PrivacyPage() {
 			<section className="flex flex-col gap-3">
 				<h2 className="text-2xl font-semibold">Code downloaded on demand</h2>
 				<p>
-					A few rare conversions (for example, video formats your browser can't
-					decode) use ffmpeg.wasm. The first time you need it, your browser
+					A few conversions (for example, video formats your browser can't
+					decode, such as HEVC in some browsers) use ffmpeg.wasm. The first time you need it, your browser
 					downloads the ffmpeg program from the jsDelivr CDN. Only the program
 					is downloaded; your files are never sent anywhere.
 				</p>

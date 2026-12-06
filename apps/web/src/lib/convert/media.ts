@@ -67,7 +67,7 @@ async function ensureEncoder(codec: AudioCodec) {
 }
 
 const registered = new Set<AudioCodec>();
-async function ensureEncoderOnce(codec: AudioCodec) {
+export async function ensureEncoderOnce(codec: AudioCodec) {
 	if (registered.has(codec)) return;
 	await ensureEncoder(codec);
 	registered.add(codec);

@@ -14,8 +14,8 @@ export function Hero() {
 					<span className="text-primary">one place</span>
 				</h1>
 				<p className="text-muted-foreground mx-auto mt-8 max-w-xl text-base font-light tracking-wide sm:text-xl">
-					Record your screen, build colour palettes, convert files and edit
-					fonts. Free, open source, and everything runs on your device.
+					Record your screen, build colour palettes, convert files, get
+					videos ready for NeoCut and edit fonts. Free, open source, and everything runs on your device.
 				</p>
 				<div className="mt-8 flex justify-center">
 					<Button asChild size="lg" className="h-11 text-base">

@@ -1,0 +1,137 @@
+/* Pure-CSS tool demos for the landing cards. They render before JS loads. */
+
+.recDot {
+	animation: recPulse 1.6s ease-in-out infinite;
+}
+
+.recRing {
+	animation: recRing 1.6s ease-out infinite;
+}
+
+@keyframes recPulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.45;
+	}
+}
+
+@keyframes recRing {
+	0% {
+		transform: scale(1);
+		opacity: 0.6;
+	}
+	100% {
+		transform: scale(2.4);
+		opacity: 0;
+	}
+}
+
+.bubble {
+	animation: bubbleDrift 6s ease-in-out infinite;
+}
+
+@keyframes bubbleDrift {
+	0%,
+	100% {
+		transform: translate(0, 0);
+	}
+	50% {
+		transform: translate(-14px, -6px);
+	}
+}
+
+.swatch {
+	animation: swatchShuffle 8s steps(1) infinite;
+}
+
+.swatch[data-locked="true"] {
+	animation: none;
+}
+
+@keyframes swatchShuffle {
+	0% {
+		background: var(--c0);
+	}
+	25% {
+		background: var(--c1);
+	}
+	50% {
+		background: var(--c2);
+	}
+	75% {
+		background: var(--c3);
+	}
+}
+
+.badge {
+	animation: badgeCycle 8s ease-in-out infinite;
+	opacity: 0;
+}
+
+@keyframes badgeCycle {
+	0% {
+		opacity: 0;
+		transform: translateY(6px) scale(0.96);
+	}
+	4%,
+	22% {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+	26%,
+	100% {
+		opacity: 0;
+		transform: translateY(-6px) scale(0.96);
+	}
+}
+
+.progress {
+	animation: progressFill 2s ease-in-out infinite;
+	transform-origin: left;
+}
+
+@keyframes progressFill {
+	0% {
+		transform: scaleX(0);
+	}
+	70%,
+	100% {
+		transform: scaleX(1);
+	}
+}
+
+.handle {
+	animation: handleSwing 4s ease-in-out infinite;
+	transform-box: view-box;
+	transform-origin: 62px 44px;
+}
+
+@keyframes handleSwing {
+	0%,
+	100% {
+		transform: rotate(0deg);
+	}
+	50% {
+		transform: rotate(-12deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.recDot,
+	.recRing,
+	.bubble,
+	.swatch,
+	.progress,
+	.handle {
+		animation: none;
+	}
+	.badge {
+		animation: none;
+	}
+	.badge:first-child {
+		opacity: 1;
+	}
+}
